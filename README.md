@@ -1,50 +1,50 @@
-# Welcome to your Expo app 👋
+# Expo Convex Starter
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A lean, well-organized starter template for building React Native apps with Expo Router and Convex.
 
-## Get started
+## Project Structure
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+expo-convex-starter/
+├── app/                    # Routes only (Expo Router)
+│   ├── _layout.tsx        # Main layout (lean & focused)
+│   └── index.tsx          # Home route
+├── components/            # All reusable components
+│   ├── auth/             # Authentication components
+│   ├── CustomDrawerContent.tsx
+│   ├── ThemedButton.tsx, ThemedText.tsx, etc.
+│   └── index.ts          # Clean exports
+├── providers/            # Context providers
+│   ├── ConvexProvider.tsx
+│   ├── AppProvider.tsx
+│   └── index.ts          # Clean exports
+├── convex/               # Convex backend
+├── constants/            # App constants
+└── assets/              # Static assets
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Key Features
 
-## Learn more
+- **Lean Layout**: Minimal, focused root layout
+- **Proper Organization**: Follows Expo Router best practices
+- **Clean Imports**: Index files for easy importing
+- **Type Safety**: Full TypeScript support
+- **Authentication**: Built-in Convex auth with multiple providers
+- **Themed Components**: Consistent UI components
 
-To learn more about developing your project with Expo, look at the following resources:
+## Getting Started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Clone this repository
+2. Install dependencies: `npm install`
+3. Set up your Convex project
+4. Add your `EXPO_PUBLIC_CONVEX_URL` to environment variables
+5. Run: `npm start`
 
-## Join the community
+## Architecture Benefits
 
-Join our community of developers creating universal apps.
+- **Separation of Concerns**: Routes, components, and providers are clearly separated
+- **Scalability**: Easy to add new features without cluttering the layout
+- **Maintainability**: Each piece has a single responsibility
+- **Reusability**: Components can be easily shared and tested
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See `app/README.md` for detailed documentation of the app structure.

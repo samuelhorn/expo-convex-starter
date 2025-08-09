@@ -3,6 +3,7 @@ import GitHub from "@auth/core/providers/github";
 import Google from "@auth/core/providers/google";
 import { Password } from "@convex-dev/auth/providers/Password";
 import { convexAuth } from "@convex-dev/auth/server";
+import { ResendOTPEmailVerification } from "./email_verification/ResendOTPEmailVerification";
 import { ResendOTPPasswordReset } from "./password_reset/ResendOTPPasswordReset";
 
 function deriveDisplayNameFromEmail(email?: string | null): string | undefined {
@@ -16,7 +17,11 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
     GitHub,
     Google,
     Facebook,
-    Password({ id: "password-with-reset", reset: ResendOTPPasswordReset }),
+    Password({
+      id: "password-with-reset",
+      reset: ResendOTPPasswordReset,
+      verify: ResendOTPEmailVerification,
+    }),
   ],
   callbacks: {
     async createOrUpdateUser(ctx, args) {

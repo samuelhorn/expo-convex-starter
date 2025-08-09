@@ -14,6 +14,7 @@ import type {
   FunctionReference,
 } from "convex/server";
 import type * as auth from "../auth.js";
+import type * as email_verification_ResendOTPEmailVerification from "../email_verification/ResendOTPEmailVerification.js";
 import type * as http from "../http.js";
 import type * as password_reset_ResendOTPPasswordReset from "../password_reset/ResendOTPPasswordReset.js";
 import type * as users from "../users.js";
@@ -28,6 +29,7 @@ import type * as users from "../users.js";
  */
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
+  "email_verification/ResendOTPEmailVerification": typeof email_verification_ResendOTPEmailVerification;
   http: typeof http;
   "password_reset/ResendOTPPasswordReset": typeof password_reset_ResendOTPPasswordReset;
   users: typeof users;

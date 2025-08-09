@@ -12,10 +12,12 @@ export function SignInWithPassword({
   provider,
   handleSent,
   handlePasswordReset,
+  handleEmailVerification,
 }: {
   provider?: string;
   handleSent?: (email: string) => void;
   handlePasswordReset?: () => void;
+  handleEmailVerification?: (email: string) => void;
 }) {
   const { signIn } = useAuthActions();
   const [flow, setFlow] = useState<"signIn" | "signUp">("signIn");
@@ -49,8 +51,16 @@ export function SignInWithPassword({
     setError(null);
 
     signIn(provider ?? "password", { email, password, flow })
-      .then(() => {
-        handleSent?.(email);
+      .then((result) => {
+        // Check if the result indicates verification is needed
+        // When email verification is required, signIn may complete but the user isn't authenticated yet
+        setSubmitting(false);
+        if (flow === "signUp") {
+          // For sign-ups, always assume verification is needed unless we get a successful auth
+          handleEmailVerification?.(email);
+        } else {
+          handleSent?.(email);
+        }
       })
       .catch((error) => {
         console.error("Auth error:", error);
@@ -73,6 +83,11 @@ export function SignInWithPassword({
         } else if (error.message?.includes(`Account ${email} already exists`)) {
           errorMessage =
             "An account with this email already exists. Please sign in instead.";
+        } else if (error.message?.includes("Email verification required")) {
+          // Handle case where email verification is required
+          setSubmitting(false);
+          handleEmailVerification?.(email);
+          return;
         } else if (
           error.message?.includes("Network error") ||
           error.message?.includes("Failed to fetch")

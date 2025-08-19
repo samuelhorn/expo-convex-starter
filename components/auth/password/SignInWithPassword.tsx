@@ -137,7 +137,7 @@ export function SignInWithPassword({
             justifyContent: "center",
           }}
         >
-          <ThemedText>Don't have an account?</ThemedText>
+          <ThemedText secondary>Don't have an account?</ThemedText>
           <TouchableOpacity
             onPress={() => {
               setFlow("signUp");
@@ -146,7 +146,7 @@ export function SignInWithPassword({
           >
             <ThemedText
               style={{
-                fontWeight: "bold",
+                fontWeight: "600",
                 textDecorationLine: "underline",
               }}
             >
@@ -164,7 +164,7 @@ export function SignInWithPassword({
             justifyContent: "center",
           }}
         >
-          <ThemedText>Already have an account?</ThemedText>
+          <ThemedText secondary>Already have an account?</ThemedText>
           <TouchableOpacity
             onPress={() => {
               setFlow("signIn");
@@ -173,7 +173,7 @@ export function SignInWithPassword({
           >
             <ThemedText
               style={{
-                fontWeight: "bold",
+                fontWeight: "600",
                 textDecorationLine: "underline",
               }}
             >
@@ -256,7 +256,15 @@ export function SignInWithPassword({
                 flex: 1,
               }}
             >
-              <ThemedText>Forgot your password?</ThemedText>
+              <ThemedText
+                secondary
+                style={{
+                  fontWeight: "600",
+                  textDecorationLine: "underline",
+                }}
+              >
+                Forgot your password?
+              </ThemedText>
             </TouchableOpacity>
           ) : null}
           <ThemedButton

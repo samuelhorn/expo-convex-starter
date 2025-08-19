@@ -4,8 +4,8 @@ export const colors = {
 
   light: {
     background: "#EDEDED",
-    title: "#202020",
     text: "#202020",
+    textSecondary: "#515151",
     button: "#fff",
     buttonText: "#202020",
     inputBorder: "#DFDFDF",
@@ -16,8 +16,8 @@ export const colors = {
   },
   dark: {
     background: "#2B2B2B",
-    title: "#fff",
     text: "#fff",
+    textSecondary: "#A0A0A0",
     button: "#202020",
     buttonText: "#fff",
     inputBorder: "#363636",

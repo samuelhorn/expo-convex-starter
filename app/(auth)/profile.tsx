@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedTextInput } from "@/components/ThemedTextInput";
 import { ThemedView } from "@/components/ThemedView";
 import { api } from "@/convex/_generated/api";
+import { useOnboarding } from "@/hooks/useOnboarding";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useMutation, useQuery } from "convex/react";
 import * as ImagePicker from "expo-image-picker";
@@ -18,6 +19,7 @@ export default function ProfileScreen() {
   const generateUploadUrl = useMutation(api.users.generateUploadUrl);
   const saveAvatarFile = useMutation(api.users.saveAvatarFile);
   const { signOut } = useAuthActions();
+  const { resetOnboarding, hasCompletedOnboarding } = useOnboarding();
 
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -266,6 +268,20 @@ export default function ProfileScreen() {
               opacity: !hasChanges() || isLoading || isUploadingImage ? 0.5 : 1,
             }}
             disabled={!hasChanges() || isLoading || isUploadingImage}
+          />
+
+          <ThemedButton
+            onPress={() => {
+              router.push("/onboarding");
+            }}
+            title="View Onboarding"
+            icon="book"
+            intent="secondary"
+            style={{
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+            }}
           />
 
           <ThemedButton

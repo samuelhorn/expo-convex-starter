@@ -16,7 +16,9 @@ export default function AuthLayout() {
         screenOptions={({ navigation }) => ({
           drawerPosition: "right",
           headerStyle: {
-            backgroundColor: theme.background,
+            backgroundColor: theme.cardBackground,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.cardBorder,
           },
           headerShadowVisible: false,
           headerTintColor: theme.text,

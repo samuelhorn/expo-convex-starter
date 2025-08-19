@@ -4,8 +4,7 @@ import { SignInWithGoogle } from "@/components/auth/oauth/SignInWithGoogle";
 import { Spacer } from "@/components/Spacer";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import { router } from "expo-router";
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import { ThemedCard } from "../ThemedCard";
 import { Password } from "./password/Password";
 
@@ -45,15 +44,6 @@ export function SignIn() {
           </View>
         </ThemedCard>
       </View>
-      <TouchableOpacity
-        onPress={() => router.push("/onboarding")}
-        style={{
-          marginTop: 24,
-          opacity: 0.2,
-        }}
-      >
-        <ThemedText>Launch Onboarding Modal</ThemedText>
-      </TouchableOpacity>
     </ThemedView>
   );
 }

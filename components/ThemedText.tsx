@@ -4,17 +4,17 @@ import { StyleProp, Text, useColorScheme } from "react-native";
 export function ThemedText({
   style,
   children,
-  title,
+  secondary,
   ...props
 }: {
   style?: StyleProp<any>;
   children?: React.ReactNode;
-  title?: boolean;
+  secondary?: boolean;
 }) {
   const colorScheme = useColorScheme();
   const theme = colors[colorScheme ?? "light"];
 
-  const textColor = title ? theme.title : theme.text;
+  const textColor = secondary ? theme.textSecondary : theme.text;
 
   return (
     <Text

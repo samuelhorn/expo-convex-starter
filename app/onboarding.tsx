@@ -1,13 +1,15 @@
 import { ThemedButton } from "@/components/ThemedButton";
 import { ThemedView } from "@/components/ThemedView";
 import { colors } from "@/constants/colors";
+import { useOnboarding } from "@/hooks/useOnboarding";
 import { router } from "expo-router";
 import { Image, useColorScheme, View } from "react-native";
 import Onboarding from "react-native-onboarding-swiper";
 
-export default function Layout() {
+export default function OnboardingScreen() {
   const colorScheme = useColorScheme();
   const theme = colorScheme === "dark" ? colors.dark : colors.light;
+  const { markOnboardingCompleted } = useOnboarding();
 
   return (
     <ThemedView style={{ flex: 1 }}>
@@ -37,14 +39,18 @@ export default function Layout() {
             style={{
               marginLeft: 24,
             }}
-            onPress={() => {
-              router.dismissAll();
+            intent="secondary"
+            onPress={async () => {
+              await markOnboardingCompleted();
+              router.back();
             }}
           />
         )}
         NextButtonComponent={({ ...props }) => (
           <ThemedButton
             title="Next"
+            icon="chevron-right"
+            iconPosition="right"
             style={{
               marginRight: 24,
             }}
@@ -57,8 +63,11 @@ export default function Layout() {
             style={{
               marginRight: 24,
             }}
-            onPress={() => {
-              router.dismissAll();
+            icon="check"
+            iconPosition="right"
+            onPress={async () => {
+              await markOnboardingCompleted();
+              router.back();
             }}
           />
         )}

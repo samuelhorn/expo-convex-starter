@@ -8,8 +8,7 @@ import {
   DrawerItemList,
 } from "@react-navigation/drawer";
 import { useQuery } from "convex/react";
-import { router } from "expo-router";
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Avatar } from "./Avatar";
 
@@ -26,31 +25,20 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
             size={100}
             name={viewer?.name ?? viewer?.email}
           />
-          <Spacer height={8} />
+          <Spacer height={16} />
           <ThemedText
             style={{ fontSize: 20, fontWeight: "bold", textAlign: "center" }}
           >
             {viewer?.name}
           </ThemedText>
-          <Spacer height={24} />
+          <Spacer height={8} />
+          <ThemedText style={{ fontSize: 14, textAlign: "center" }}>
+            {viewer?.email}
+          </ThemedText>
+          <Spacer height={32} />
         </View>
         <DrawerItemList {...props} />
       </DrawerContentScrollView>
-
-      <View style={{ padding: 16, paddingBottom: insets.bottom + 16 }}>
-        <TouchableOpacity
-          onPress={() => router.push("/onboarding")}
-          style={{
-            marginTop: 24,
-            opacity: 0.2,
-            width: "100%",
-          }}
-        >
-          <ThemedText style={{ textAlign: "center" }}>
-            Launch Onboarding Modal
-          </ThemedText>
-        </TouchableOpacity>
-      </View>
     </ThemedView>
   );
 }

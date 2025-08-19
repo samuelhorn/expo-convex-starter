@@ -8,6 +8,45 @@ import {
   useColorScheme,
 } from "react-native";
 
+const Icon = ({
+  icon,
+  iconType,
+  iconColor,
+  colorOverride,
+  intent,
+}: {
+  icon: string;
+  iconType: "material" | "font-awesome";
+  iconColor?: string;
+  colorOverride?: { bg?: string; text?: string };
+  intent: "primary" | "secondary";
+}) => {
+  const colorScheme = useColorScheme();
+  const theme = colors[colorScheme ?? "light"];
+
+  return iconType === "material" && icon in MaterialIcons.glyphMap ? (
+    <MaterialIcons
+      name={icon as keyof typeof MaterialIcons.glyphMap}
+      size={20}
+      color={
+        iconColor ??
+        colorOverride?.text ??
+        (intent === "primary" ? colors.primaryText : theme.buttonText)
+      }
+    />
+  ) : iconType === "font-awesome" && icon in FontAwesome.glyphMap ? (
+    <FontAwesome
+      name={icon as keyof typeof FontAwesome.glyphMap}
+      size={20}
+      color={
+        iconColor ??
+        colorOverride?.text ??
+        (intent === "primary" ? colors.primaryText : theme.buttonText)
+      }
+    />
+  ) : null;
+};
+
 export function ThemedButton({
   style,
   onPress,
@@ -19,6 +58,7 @@ export function ThemedButton({
   children,
   intent = "primary",
   disabled = false,
+  iconPosition = "left",
   ...props
 }: {
   style?: StyleProp<any>;
@@ -36,6 +76,7 @@ export function ThemedButton({
   children?: React.ReactNode;
   intent?: "primary" | "secondary";
   disabled?: boolean;
+  iconPosition?: "left" | "right";
 }) {
   const colorScheme = useColorScheme();
   const theme = colors[colorScheme ?? "light"];
@@ -63,31 +104,21 @@ export function ThemedButton({
       disabled={disabled}
       {...props}
     >
-      {icon &&
-        (iconType === "material" && icon in MaterialIcons.glyphMap ? (
-          <MaterialIcons
-            name={icon as keyof typeof MaterialIcons.glyphMap}
-            size={20}
-            color={
-              iconColor ??
-              colorOverride?.text ??
-              (intent === "primary" ? colors.primaryText : theme.buttonText)
-            }
-          />
-        ) : iconType === "font-awesome" && icon in FontAwesome.glyphMap ? (
-          <FontAwesome
-            name={icon as keyof typeof FontAwesome.glyphMap}
-            size={20}
-            color={
-              iconColor ??
-              colorOverride?.text ??
-              (intent === "primary" ? colors.primaryText : theme.buttonText)
-            }
-          />
-        ) : null)}
+      {icon && iconPosition === "left" && (
+        <Icon
+          icon={icon}
+          iconType={iconType}
+          iconColor={iconColor}
+          colorOverride={colorOverride}
+          intent={intent}
+        />
+      )}
       {children}
       <Text
         style={{
+          lineHeight: 20,
+          fontSize: 14,
+          fontWeight: "500",
           color:
             colorOverride?.text ??
             (intent === "primary" ? colors.primaryText : theme.buttonText),
@@ -95,6 +126,15 @@ export function ThemedButton({
       >
         {title}
       </Text>
+      {icon && iconPosition === "right" && (
+        <Icon
+          icon={icon}
+          iconType={iconType}
+          iconColor={iconColor}
+          colorOverride={colorOverride}
+          intent={intent}
+        />
+      )}
     </TouchableOpacity>
   );
 }

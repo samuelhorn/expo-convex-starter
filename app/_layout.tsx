@@ -2,6 +2,11 @@ import { ConvexProvider } from "@/providers/ConvexProvider";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
+// Load dev helpers in development
+if (__DEV__) {
+  require("../dev-helpers");
+}
+
 export const unstable_settings = {
   initialRouteName: "index",
 };
